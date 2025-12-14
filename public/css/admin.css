@@ -1,0 +1,133 @@
+/* Wrapper */
+.tabla-usuarios-wrapper {
+    overflow-x: auto;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Tabla */
+.tabla-usuarios {
+    width: 100%;
+    max-width: 900px;
+    margin: 1.5rem auto;
+    border-collapse: collapse;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Cabecera */
+.tabla-usuarios thead {
+    background: var(--color-accent);
+}
+
+.tabla-usuarios th {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+/* Filas */
+.tabla-usuarios tbody tr {
+    transition: background 0.2s ease;
+}
+
+.tabla-usuarios tbody tr:nth-child(even) {
+    background: var(--color-bg-soft);
+}
+
+.tabla-usuarios tbody tr:nth-child(odd) {
+    background: var(--color-card-bg);
+}
+
+.tabla-usuarios td {
+    padding: 10px 12px;
+    color: var(--color-text-soft);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Hover fila */
+.tabla-usuarios tbody tr:hover {
+    background: rgba(255, 26, 77, 0.12);
+}
+
+
+/* Botones */
+/* Editar - Borrar*/
+.btn-editar,
+.btn-borrar {
+    text-decoration: none;
+    padding: 6px 12px;
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    color: white;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-right: 6px;
+    transition: all 0.25s ease;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-editar:hover,
+.btn-borrar:hover {
+    background: transparent;
+    color: var(--color-accent-light);
+    border-color: var(--color-accent-light);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+/* Botón crear */
+.botones-form {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.botones-form .btn-crear {
+    text-decoration: none;
+    padding: 10px 16px;
+    width: auto;
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    color: white;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+}
+
+.botones-form .btn-crear:hover {
+    background: transparent;
+    color: var(--color-accent-light);
+    border-color: var(--color-accent-light);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tabla-usuarios {
+        font-size: 0.85rem;
+    }
+
+    .tabla-usuarios td,
+    .tabla-usuarios th {
+        padding: 8px 10px;
+    }
+
+    .tabla-usuarios td .btn-editar,
+    .tabla-usuarios td .btn-borrar {
+        display: block;
+        margin-bottom: 6px;
+        margin-right: 0;
+    }
+
+    .tabla-usuarios td .btn-borrar {
+        margin-bottom: 0;
+    }
+}

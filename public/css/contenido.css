@@ -1,0 +1,295 @@
+main {
+    min-height: calc(100vh - 120px);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+.contenedor-central {
+    max-width: 1200px;
+    min-height: 100%;
+    margin: 0 auto;
+}
+
+/* Portada */
+.portada {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 70vh;
+    padding: 4rem 2rem;
+    text-align: center;
+    color: var(--color-text);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.portada::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    background-image: url('/proyecto_final/public/img/terror_bytes.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: translateY(var(--parallax-offset, 0px)) scale(1.05);
+    z-index: -1;
+    opacity: 0.6;
+    filter: brightness(0.5) blur(0.3px);
+}
+
+.portada::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-shadow: inset 0 0 80px black;
+    background:
+        linear-gradient(to top, black, transparent 15%),
+        linear-gradient(to bottom, black, transparent 15%),
+        linear-gradient(to left, black, transparent 20%),
+        linear-gradient(to right, black, transparent 20%);
+}
+
+.portada h3,
+.portada p {
+    color: var(--color-text);
+    text-shadow: var(--shadow-text);
+}
+
+.portada h3 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.portada p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.portada button {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: var(--shadow-glow);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.portada button:hover {
+    background-color: transparent;
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.05);
+}
+
+.portada h3,
+.portada p,
+.portada button {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.portada p {
+    animation-delay: 0.2s;
+}
+
+.portada button {
+    animation-delay: 0.4s;
+}
+
+/* Opciones */
+#opciones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--color-text-soft);
+    margin-top: 6rem;
+}
+
+#opciones h3 {
+    grid-column: 1 / -1;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--color-accent-dark);
+}
+
+#opciones>div {
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#opciones>div:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.opciones-img {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s ease;
+}
+
+.opciones-img:hover {
+    transform: scale(1.1);
+}
+
+/* Listas: Mejor puntuados y lanzamientos */
+.mejor-puntuados {
+    margin: 6rem 0;
+}
+
+.lanzamientos h3,
+.mejor-puntuados h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+    text-shadow: var(--shadow-text-soft);
+}
+
+.lanzamientos h3::after,
+.mejor-puntuados h3::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin: 0.5rem auto 0;
+    background: var(--gradient-accent);
+    border-radius: 2px;
+}
+
+.lanzamientos h3,
+.mejor-puntuados h3 {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease forwards;
+    animation-delay: 0.2s;
+}
+
+.lanzamientos h3 {
+    animation-delay: 0.4s;
+}
+
+.lanzamientos h3:hover,
+.mejor-puntuados h3:hover {
+    color: var(--color-accent-light);
+    text-shadow: var(--shadow-glow);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* UL */
+.list-rate,
+.list-fecha {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    padding: 0;
+    margin: 0 auto;
+}
+
+/* Contenedor individual de portada */
+.game-rate,
+.game-fecha {
+    position: relative;
+    width: clamp(140px, 20vw, 160px);
+}
+
+/* Imagen */
+.portada-rate,
+.portada-fecha {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: bottom;
+    border-radius: 0.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+/* Puntuación */
+.rate,
+.fecha {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.3rem;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Hover */
+.game-rate:hover .portada-rate,
+.game-fecha:hover .portada-fecha {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Colores dinámicos según puntuación */
+.rate[data-score="high"] {
+    background-color: var(--score-high);
+}
+
+.rate[data-score="medium"] {
+    background-color: var(--score-medium);
+}
+
+.rate[data-score="low"] {
+    background-color: var(--score-low);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #opciones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    #opciones {
+        grid-template-columns: 1fr;
+    }
+}

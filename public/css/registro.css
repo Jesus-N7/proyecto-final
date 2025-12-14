@@ -1,0 +1,66 @@
+.registro-datos {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.registro-boton {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.registro-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #e0e0e0;
+}
+
+.registro-fieldset {
+    border: none;
+    border-left: 4px solid var(--color-accent);
+    padding: 1.5rem;
+}
+
+.registro-legend {
+    text-align: center;
+    color: var(--color-text-muted);
+    color: var(--color-accent);
+    font-size: 1.4rem;
+    padding: 0 0.5rem;
+}
+
+.btn-sesion {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    margin: 10px 0;
+    transition: box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-sesion:hover {
+    background-color: transparent;
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+.campo label {
+    color: var(--color-text-muted);
+}
+
+.select-paises {
+    background-color: var(--color-input-bg);
+    color: var(--color-text-muted);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}

@@ -1,0 +1,122 @@
+/* Contenedor principal de la ficha */
+.game-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    background-color: #111;
+    color: #f0f0f0;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+    margin: 2rem auto;
+    max-width: 900px;
+}
+
+/* Columna izquierda: portada + rating */
+.col-izquierda {
+    flex: 1 1 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Wrapper para portada y rate */
+.portada-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.portada-datos {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 6px;
+    object-fit: cover;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Caja de puntuación */
+.rate-datos {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.3rem;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Colores dinámicos */
+.rate-datos[data-score="high"] {
+    background-color: var(--score-high, #1a7f37);
+}
+
+.rate-datos[data-score="medium"] {
+    background-color: var(--score-medium, #e6b800);
+}
+
+.rate-datos[data-score="low"] {
+    background-color: var(--score-low, #b91c1c);
+}
+
+/* Hover sobre portada */
+.portada-wrapper:hover .portada-datos {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-hover, 0 0 12px rgba(255, 255, 255, 0.4));
+}
+
+/* Columna derecha: datos del juego */
+.col-derecha {
+    flex: 2 1 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.nombre-datos {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.descripcion-datos {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #ccc;
+}
+
+.fecha-datos,
+.developer-datos,
+.genero-datos,
+.plataformas-datos {
+    font-size: 0.95rem;
+    color: #aaa;
+}
+
+@media (max-width: 768px) {
+    .game-datos {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .col-izquierda,
+    .col-derecha {
+        flex: 1 1 100%;
+        align-items: stretch;
+    }
+
+    .col-derecha>* {
+        width: 100%;
+        text-align: left;
+    }
+
+    .portada-datos {
+        max-width: 100%;
+    }
+}
